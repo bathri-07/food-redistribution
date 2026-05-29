@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Dashboard | FoodShare</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body style="display: none;">
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-heart"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+      Food<span>Share</span>
+    </a>
+    <button class="mobile-menu-toggle" aria-label="Toggle mobile menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+    </button>
+    <div class="nav-links" style="margin-right: auto; padding-left: 2rem;">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="user-info">
+      <button class="btn btn-secondary btn-sm" onclick="App.Chat.openGlobalMessages()" style="margin-right: 1rem; position: relative;">
+        💬 Messages <span id="msgBadge" style="display:none; position:absolute; top:-5px; right:-5px; background:red; color:white; border-radius:50%; padding:2px 6px; font-size:0.7rem; font-weight:bold;">New</span>
+      </button>
+      <div class="user-badge" style="cursor: pointer;" onclick="App.UI.showProfile()">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+        <span id="userBadgeName">Home</span>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="App.Auth.logout()">Logout</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="dashboard-header">
+      <div>
+        <h1>Available Food Donations</h1>
+        <p>Browse and accept the food donations listed by generous donors.</p>
+      </div>
+      <div style="display: flex; gap: 1rem; align-items: center;">
+        <button class="btn btn-secondary" onclick="App.Donations.renderHomeListings()">
+          ⟳ Refresh List
+        </button>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="card" style="margin-bottom: 2rem; padding: 1rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <label for="filterCategory" style="font-weight: 600; font-size: 0.9rem;">Dietary Filter:</label>
+        <select id="filterCategory" style="padding: 0.4rem; border-radius: 6px; border: 1px solid var(--border-color);" onchange="App.Donations.renderHomeListings();">
+          <option value="all">All</option>
+          <option value="veg">Vegetarian Only</option>
+          <option value="non-veg">Non-Vegetarian Only</option>
+          <option value="vegan">Vegan Only</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Available Donations -->
+    <div class="food-grid" id="availableFoodList">
+      <!-- Populated by JS -->
+    </div>
+  </main>
+
+  <footer class="footer mt-4">
+    <div class="footer-bottom" style="margin-top: 0;">
+      &copy; 2026 FoodShare Redistribution System. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script src="assets/js/firebase-init.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/donations.js"></script>
+  <script src="assets/js/chat.js"></script>
+  <script>
+    App.Auth.initAuth('home', false);
+  </script>
+</body>
+</html>

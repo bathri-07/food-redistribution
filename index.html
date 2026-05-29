@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Waste Redistribution System | Share</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body style="display: none;">
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-heart"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+      Food<span>Share</span>
+    </a>
+    <button class="mobile-menu-toggle" aria-label="Toggle mobile menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+    </button>
+    <div class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+      <a href="#login-section" class="btn btn-secondary btn-sm" style="margin-left: 1rem; color: #10b981;">Log In</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Box -->
+    <div class="container hero">
+      <h1>Bridging the Gap Between<br><span>Waste</span> and <span>Need</span></h1>
+      <p>A smart, vibrant platform designed to connect restaurants, caterers, and individuals with excess food to homes in need. Ensure no plate goes to waste.</p>
+      
+      <div class="auth-container mt-4" id="login-section">
+        <!-- Login Form -->
+        <div class="card">
+          <h2>Welcome Back 👋</h2>
+          <p>Log in to your account to continue.</p>
+          <form onsubmit="App.Auth.login(event)">
+            <div class="form-group">
+              <label for="loginEmail">Email Address</label>
+              <input type="email" id="loginEmail" placeholder="you@example.com" required>
+            </div>
+            <div class="form-group">
+              <label for="loginPassword">Password</label>
+              <input type="password" id="loginPassword" placeholder="••••••••" required>
+            </div>
+            <div style="text-align: right; margin-top: -0.5rem; margin-bottom: 1rem;">
+              <a href="#" onclick="App.Auth.resetPassword(); return false;" style="font-size: 0.85rem; color: var(--accent-primary); font-weight: 600;">Forgot Password?</a>
+            </div>
+            <button type="submit" class="btn btn-primary w-full" id="loginBtn">Log In</button>
+          </form>
+        </div>
+
+        <!-- Register Link -->
+        <div class="card" style="display: flex; flex-direction: column; justify-content: center; text-align: center;">
+          <h2>New to FoodShare? 🌱</h2>
+          <p>Join our community as a Donor or Home Administrator to make a difference.</p>
+          <a href="register.html" class="btn btn-accent mt-4" style="margin-top: auto;">Create an Account</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- How It Works -->
+    <section class="section section-bg">
+      <div class="container">
+        <h2 class="section-title">How It Works</h2>
+        <p class="section-subtitle">Three simple steps to make a massive difference in your local community.</p>
+        
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+            </div>
+            <h3>1. Post a Donation</h3>
+            <p>Restaurants or individuals list their safely prepared excess food, adding details like quantity and expiration time.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+            </div>
+            <h3>2. Homes Browse</h3>
+            <p>Local orphanages, old age homes, and shelters browse the dashboard to find available food that matches their needs.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            <h3>3. Claim & Pickup</h3>
+            <p>The home administrator instantly accepts the donation and coordinates the pickup before the food expires.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Impact Stats -->
+    <div class="container">
+      <div class="stats-container">
+        <div class="stat-item">
+          <div class="stat-number" id="statMeals">...</div>
+          <div class="stat-label">Meals Rescued</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" id="statDonors">...</div>
+          <div class="stat-label">Active Donors</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" id="statHomes">...</div>
+          <div class="stat-label">Homes Supported</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="index.html" class="logo" style="margin-bottom: 1rem;">
+          <svg style="margin-right:0.5rem;" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          <span style="color:#fff;">Food</span><span style="color:#94a3b8;">Share</span>
+        </a>
+        <p>A smart platform designed to connect excess food with homes in need, ensuring no plate goes to waste.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact & Emergency</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Donor Guidelines</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 FoodShare Redistribution System. All rights reserved. (Prototype)
+    </div>
+  </footer>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script src="assets/js/firebase-init.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script>
+    App.Auth.initAuth(null, true);
+
+    // Real-time Stats Listener
+    const statMeals = document.getElementById('statMeals');
+    const statDonors = document.getElementById('statDonors');
+    const statHomes = document.getElementById('statHomes');
+
+    db.collection('donations').where('status', '==', 'completed').onSnapshot((snap) => {
+      let totalMeals = 0;
+      snap.forEach(doc => {
+        // rough extraction if quantity is string like "20 servings"
+        const q = parseInt(doc.data().quantity);
+        if (!isNaN(q)) totalMeals += q;
+      });
+      if (statMeals) statMeals.innerText = totalMeals + "+";
+    });
+
+    db.collection('users').onSnapshot((snap) => {
+      let donors = 0;
+      let homes = 0;
+      snap.forEach(doc => {
+        if (doc.data().role === 'donor') donors++;
+        if (doc.data().role === 'home') homes++;
+      });
+      if (statDonors) statDonors.innerText = donors;
+      if (statHomes) statHomes.innerText = homes;
+    });
+  </script>
+</body>
+</html>

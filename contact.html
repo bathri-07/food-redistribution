@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact & Emergency | FoodShare</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-heart"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+      Food<span>Share</span>
+    </a>
+    <button class="mobile-menu-toggle" aria-label="Toggle mobile menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+    </button>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html" class="active">Contact</a>
+    </div>
+  </nav>
+
+  <main class="container" style="padding: 4rem 5%;">
+    <div style="text-align: center; margin-bottom: 4rem;">
+      <h1 style="font-size: 3rem; font-weight: 800; color: var(--text-main);">Get in Touch</h1>
+      <p style="color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: 1rem auto 0;">Have a large-scale event, a technical issue, or just want to partner with us? Reach out directly.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 3rem;">
+      
+      <!-- Contact Info -->
+      <div>
+        <div class="card" style="max-width: 100%; border-left: 4px solid var(--accent-secondary); margin-bottom: 2rem;">
+          <h3 style="color: var(--accent-secondary); display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+            Emergency Large Rescue
+          </h3>
+          <p style="color: var(--text-main); font-weight: 600; font-size: 1.5rem; margin-bottom: 0.5rem;">+1 (800) 555-FOOD</p>
+          <p style="color: var(--text-muted);">For bulk food rescues (e.g. cancelled weddings, major catering events) exceeding 100 servings. Available 24/7.</p>
+        </div>
+
+        <div class="card" style="max-width: 100%; border-left: 4px solid var(--accent-primary);">
+          <h3 style="color: var(--accent-primary); margin-bottom: 1rem;">General Support</h3>
+          <p style="color: var(--text-main); font-weight: 600; margin-bottom: 0.5rem;">support@foodshare.org</p>
+          <p style="color: var(--text-muted);">For platform support, account verification, and generic inquiries. Response time typically < 2 hours.</p>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="card" style="max-width: 100%;">
+        <h2>Send a Message</h2>
+        <form onsubmit="event.preventDefault(); alert('Message Sent! We will get back to you soon.'); this.reset();">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" required>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" required>
+          </div>
+          <div class="form-group">
+            <label>How can we help?</label>
+            <textarea rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-full">Send Message</button>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer mt-4">
+    <div class="footer-bottom" style="margin-top: 0;">
+      &copy; 2026 FoodShare Redistribution System. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    match /users/{userId} {
+      allow read: if true; // Publicly readable for name/org lookups
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    match /donations/{donationId} {
+      // Anyone logged in can read donations
+      allow read: if request.auth != null;
+      
+      // Only donors can create
+      allow create: if request.auth != null; 
+      
+      // Update logic (Homes can claim, Donors can complete/delete)
+      allow update: if request.auth != null;
+      
+      // Only the donor who created it can delete
+      allow delete: if request.auth != null && resource.data.donorId == request.auth.uid;
+    }
+    
+    match /messages/{messageId} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donor Dashboard | FoodShare</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body style="display: none;">
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-heart"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+      Food<span>Share</span>
+    </a>
+    <button class="mobile-menu-toggle" aria-label="Toggle mobile menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+    </button>
+    <div class="nav-links" style="margin-right: auto; padding-left: 2rem;">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="user-info">
+      <button class="btn btn-secondary btn-sm" onclick="App.Chat.openGlobalMessages()" style="margin-right: 1rem; position: relative;">
+        💬 Messages <span id="msgBadge" style="display:none; position:absolute; top:-5px; right:-5px; background:red; color:white; border-radius:50%; padding:2px 6px; font-size:0.7rem; font-weight:bold;">New</span>
+      </button>
+      <div class="user-badge" style="cursor: pointer;" onclick="App.UI.showProfile()">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+        <span id="userBadgeName">Donor</span>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="App.Auth.logout()">Logout</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="dashboard-header">
+      <h1>Donor Dashboard</h1>
+      <p>Thank you for contributing! Post your excess food below.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: minmax(auto, 400px) 1fr; gap: 2rem; align-items: start;">
+      
+      <!-- List new donation -->
+      <div class="card" style="max-width: 100%;">
+        <h2>Post Food Donation</h2>
+        <form id="donateForm">
+          <div class="form-group">
+            <label for="foodType">Food Describe / Type</label>
+            <input type="text" id="foodType" placeholder="e.g. 5tr Chicken Biryani, 10 Loaves of Bread" required>
+          </div>
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" required>
+              <option value="veg">Vegetarian</option>
+              <option value="non-veg">Non-Vegetarian</option>
+              <option value="vegan">Vegan</option>
+              <option value="any">Any / Mixed</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="quantity">Servings / Quantity</label>
+            <input type="text" id="quantity" placeholder="e.g. 20 persons" required>
+          </div>
+          <div class="form-group">
+            <label for="prepTime">Preparation Time/Date</label>
+            <input type="datetime-local" id="prepTime" required>
+          </div>
+          <div class="form-group">
+            <label for="expiryTime">Must Consume By</label>
+            <input type="datetime-local" id="expiryTime" required>
+          </div>
+          <div class="form-group">
+            <label for="location">Pickup Location Detailed</label>
+            <textarea id="location" rows="3" placeholder="Enter full address for pickup" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="contact">Contact Number</label>
+            <input type="tel" id="contact" placeholder="Phone number" required>
+          </div>
+          <div class="form-group" style="display: flex; justify-content: space-between; align-items: center;">
+            <p id="locationStatus" style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">Location: Not Set</p>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="App.fetchLocation()">Use My Location</button>
+          </div>
+          <input type="hidden" id="lat">
+          <input type="hidden" id="lng">
+          <button type="submit" class="btn btn-primary w-full mt-4">Post Donation</button>
+        </form>
+      </div>
+
+      <!-- Posted Donations History -->
+      <div>
+        <h2 style="margin-bottom: 1.5rem;">Your Donations</h2>
+        <div class="food-grid" id="myDonationsList">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer mt-4">
+    <div class="footer-bottom" style="margin-top: 0;">
+      &copy; 2026 FoodShare Redistribution System. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script src="assets/js/firebase-init.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/donations.js"></script>
+  <script src="assets/js/chat.js"></script>
+  <script>
+    App.Auth.initAuth('donor', false);
+
+    // Set minimum datetime for inputs
+    const now = new Date();
+    now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+    const nowStr = now.toISOString().slice(0, 16);
+    document.getElementById('prepTime').min = nowStr;
+    document.getElementById('expiryTime').min = nowStr;
+
+    // Location fetching function
+    App.fetchLocation = () => {
+      const statusEl = document.getElementById('locationStatus');
+      const locationInput = document.getElementById('location');
+      if (!navigator.geolocation) {
+        App.UI.showToast('Geolocation is not supported by your browser.', 'error');
+        return;
+      }
+      statusEl.textContent = "Fetching...";
+      navigator.geolocation.getCurrentPosition(
+        async (position) => {
+          const lat = position.coords.latitude;
+          const lng = position.coords.longitude;
+          document.getElementById('lat').value = lat;
+          document.getElementById('lng').value = lng;
+          
+          try {
+            statusEl.textContent = "Resolving address...";
+            const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`);
+            const data = await res.json();
+            if (data && data.display_name) {
+              locationInput.value = data.display_name;
+            }
+          } catch (e) {
+            console.error("Reverse geocoding failed", e);
+          }
+
+          statusEl.textContent = "Location: Captured ✓";
+          statusEl.style.color = "var(--accent-primary)";
+          App.UI.showToast('Location captured successfully.', 'success');
+        },
+        (error) => {
+          console.error(error);
+          statusEl.textContent = "Location: Failed";
+          App.UI.showToast('Could not fetch location. Please ensure location services are enabled.', 'error');
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    };
+  </script>
+</body>
+</html>
